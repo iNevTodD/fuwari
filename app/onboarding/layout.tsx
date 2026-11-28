@@ -1,5 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
+import css from "./layout.module.css";
 
 interface OnBoardinglayoutProps {
   children: React.ReactNode;
@@ -11,22 +12,18 @@ export default function OnBoardingLayout({ children }: OnBoardinglayoutProps) {
   const pathname = usePathname();
   const currentStep = steps.indexOf(pathname);
   return (
-    <div>
-      {currentStep != -1 && (
-        <div>
+    <div className={css.wrapper}>
+      {currentStep !== -1 && (
+        <div className={css.steps}>
           {steps.map((step, index) => (
             <div
               key={step}
-              style={{
-                background: index <= currentStep ? "#D9A38A" : "#3A3330",
-                height: 5,
-                width: 169
-              }}
-            ></div>
+              className={`${css.step} ${index <= currentStep ? css.done : ""}`}
+            />
           ))}
         </div>
       )}
-      <main>{children}</main>
+      {children}
     </div>
   );
 }
