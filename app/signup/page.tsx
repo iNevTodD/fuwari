@@ -75,7 +75,7 @@ export default function SignUp() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           error={passwordError}
-        />{" "}
+        />
         <Button type="submit" disabled={loading}>
           Create account
         </Button>

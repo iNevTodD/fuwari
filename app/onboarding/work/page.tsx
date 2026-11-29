@@ -7,17 +7,13 @@ import Input from "@/components/Input/Input";
 import Button from "@/components/Button/Button";
 import Card from "@/components/Card/Card";
 import { saveSettings } from "@/utils/api/settings";
-import { Currency } from "@/types/Settings";
 import css from "./page.module.css";
+import { currencyOptions, getCurrencyLabel } from "@/utils/currency";
+import { Currency } from "@/types/Settings";
 
 const hourOptions = ["6", "8", "10", "12"];
 const shiftOptions = ["3", "4", "5", "6"];
-const currencyOptions: { value: Currency; label: string }[] = [
-  { value: "CZK", label: "Kč" },
-  { value: "EUR", label: "€" },
-  { value: "PLN", label: "zł" },
-  { value: "USD", label: "$" },
-];
+
 
 export default function Work() {
   const router = useRouter();
@@ -28,8 +24,7 @@ export default function Work() {
   const [rateError, setRateError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const currencyLabel =
-    currencyOptions.find((option) => option.value === currency)?.label ?? "";
+  const currencyLabel = getCurrencyLabel(currency);
 
   const monthlyIncome = Math.round(
     Number(hourlyRate) * Number(shiftHours) * Number(shiftsCount) * 4.33,

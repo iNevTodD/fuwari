@@ -1,0 +1,219 @@
+.page {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 24px 20px 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.title {
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.text {
+    font-size: 15px;
+    color: var(--text-secondary);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.formTitle {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.goalTypeList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.type button {
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    text-transform: capitalize;
+}
+
+.form>button {
+    width: 100%;
+}
+
+.label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat:last-child {
+    padding-left: 12px;
+    border-left: 1px solid var(--border);
+}
+
+.statLabel {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.valueRow {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.statValue {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.statUnit {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.sectionTitle {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.hint {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.goals {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.goalRow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.priority {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.goalInfo {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.goalName {
+    font-size: 16px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.goalMeta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.goalType {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.goalShifts {
+    font-size: 12px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.goalAmount {
+    font-size: 16px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.empty {
+    padding: 20px 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.wish {
+    background: rgba(227, 169, 119, 0.16);
+    color: #E3A977;
+}
+
+.required {
+    background: rgba(169, 196, 158, 0.16);
+    color: #A9C49E;
+}
+
+.savings {
+    background: rgba(165, 139, 191, 0.18);
+    color: #A58BBF;
+}
+
+.main {
+    background: rgba(224, 174, 148, 0.16);
+    color: #E0AE94;
+}
