@@ -1,7 +1,7 @@
 "use client";
 import css from "./page.module.css";
 import { GoalType, Goal } from "@/types/Goal";
-import { addGoal, getGoals, updateGoal } from "@/utils/api/goals";
+import { addGoal, getGoals, updateGoal, deleteGoal } from "@/utils/api/goals";
 import Card from "@/components/Card/Card";
 import Input from "@/components/Input/Input";
 import { getMonthKey } from "@/utils/format";
@@ -11,10 +11,13 @@ import { Settings as SettingsType } from "@/types/Settings";
 import { useEffect, useState } from "react";
 import { getSettings } from "@/utils/api/settings";
 import { getCurrencyLabel } from "@/utils/currency";
+import ProgressBar from "@/components/ProgressBar/ProgressBar";
+import { useRouter } from "next/navigation";
 
 const goalTypes: GoalType[] = ["wish", "required", "main", "savings"];
 
 export default function Goals() {
+  const router = useRouter();
   const [goalName, setGoalName] = useState("");
   const [amount, setAmount] = useState("");
   const [goalType, setGoalType] = useState<GoalType>("wish");
@@ -109,6 +112,21 @@ export default function Goals() {
     resetForm();
   };
 
+  const handleDelete = async (id: string) => {
+    try {
+      await deleteGoal(id);
+    } catch (error) {
+      console.error(error);
+      toast.error("Could not delete the goal");
+      return;
+    }
+    setGoals(goals.filter((goal) => goal.id !== id));
+    if (editingId === id) {
+      resetForm();
+    }
+    toast.success("Goal deleted");
+  };
+
   const resetForm = () => {
     setGoalName("");
     setAmount("");
@@ -116,8 +134,11 @@ export default function Goals() {
     setEditingId(null);
     setInputNameError("");
     setInputAmountError("");
-  }
+  };
 
+  const plannedAmount = goals.reduce((sum, goal) => sum + goal.target, 0);
+  const plannedShifts =
+    shiftValue > 0 ? Math.ceil(plannedAmount / shiftValue) : 0;
   return (
     <main className={css.page}>
       <div className={css.heading}>
@@ -231,12 +252,44 @@ export default function Goals() {
             ))}
           </ul>
 
-          {isEditing && <Button type="button" onClick={resetForm}>Cancel</Button>}
-          <Button type="submit" variant="secondary">
+          {editingId && (
+            <div className={css.editActions}>
+              {" "}
+              <Button type="button" variant="secondary" onClick={resetForm}>
+                Cancel
+              </Button>
+              <Button type="button" variant="secondary" onClick={() => handleDelete(editingId)}>
+                Delete goal
+              </Button>
+            </div>
+          )}
+          <Button type="submit" variant={isEditing ? "primary" : "secondary"}>
             {isEditing ? "Save changes" : "+ Add goal"}
           </Button>
         </form>
       </Card>
+      <section className={css.summary}>
+        <div className={css.summaryRow}>
+          <p className={css.summaryPlanned}>
+            Planned{" "}
+            <span className={css.summaryValue}>
+              {plannedAmount.toLocaleString("cs-CZ")}
+            </span>{" "}
+            / {salary.toLocaleString("cs-CZ")} {currency}
+          </p>
+          <p className={css.summaryShifts}>≈ {plannedShifts} shifts</p>
+        </div>
+
+        <ProgressBar current={plannedAmount} total={salary} />
+
+        <Button
+          type="button"
+          disabled={goals.length === 0}
+          onClick={() => router.push("/onboarding/ready")}
+        >
+          Start my month →
+        </Button>
+      </section>
     </main>
   );
 }

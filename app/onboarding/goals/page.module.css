@@ -217,3 +217,61 @@
     background: rgba(224, 174, 148, 0.16);
     color: #E0AE94;
 }
+
+.summary {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+    padding: 18px 0 24px;
+}
+
+.summary::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: -40px;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.18);
+    border-top: 1px solid var(--border);
+}
+
+.summaryRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.summaryPlanned {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.summaryValue {
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.summaryShifts {
+    color: var(--success);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.editActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.editActions>button:last-child {
+    color: #e08a80;
+    border-color: rgba(224, 138, 128, 0.4);
+}
