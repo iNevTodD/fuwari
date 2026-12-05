@@ -1,6 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import css from "./layout.module.css";
+import BackButton from "@/components/BackButton/BackButton";
 
 interface OnBoardinglayoutProps {
   children: React.ReactNode;
@@ -14,14 +15,22 @@ export default function OnBoardingLayout({ children }: OnBoardinglayoutProps) {
   return (
     <div className={css.wrapper}>
       {currentStep !== -1 && (
-        <div className={css.steps}>
-          {steps.map((step, index) => (
-            <div
-              key={step}
-              className={`${css.step} ${index <= currentStep ? css.done : ""}`}
-            />
-          ))}
-        </div>
+        <>
+          <div className={css.header}>
+            <BackButton />
+            <p className={css.stepText}>
+              Step {currentStep + 1} of {steps.length}
+            </p>
+          </div>
+          <div className={css.steps}>
+            {steps.map((step, index) => (
+              <div
+                key={step}
+                className={`${css.step} ${index <= currentStep ? css.done : ""}`}
+              />
+            ))}
+          </div>
+        </>
       )}
       {children}
     </div>
