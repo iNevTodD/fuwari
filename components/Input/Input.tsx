@@ -1,6 +1,6 @@
 import css from "./Input.module.css";
 
-type InputType = "text" | "email" | "password" | "number";
+type InputType = "text" | "email" | "password" | "number" | "date" | "time" | "datetime-local" | "month" | "week" | "url" | "tel";
 
 interface InputProps {
   id: string;

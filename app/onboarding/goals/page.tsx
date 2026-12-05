@@ -141,6 +141,7 @@ export default function Goals() {
     shiftValue > 0 ? Math.ceil(plannedAmount / shiftValue) : 0;
   return (
     <main className={css.page}>
+
       <div className={css.heading}>
         <h1>What are you working for in this month?</h1>
         <p>
@@ -258,7 +259,11 @@ export default function Goals() {
               <Button type="button" variant="secondary" onClick={resetForm}>
                 Cancel
               </Button>
-              <Button type="button" variant="secondary" onClick={() => handleDelete(editingId)}>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => handleDelete(editingId)}
+              >
                 Delete goal
               </Button>
             </div>

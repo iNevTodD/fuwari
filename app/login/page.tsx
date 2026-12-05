@@ -7,6 +7,7 @@ import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import BackButton from "@/components/BackButton/BackButton";
 
 export default function Login() {
   const router = useRouter();
@@ -37,6 +38,7 @@ export default function Login() {
   };
   return (
     <main className={css.page}>
+      <BackButton />
       <div className={css.header}>
         <h1 className={css.title}>Welcome back</h1>
         <p className={css.text}>Log in to see your wallet and goals.</p>

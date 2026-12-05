@@ -10,10 +10,10 @@ import { saveSettings } from "@/utils/api/settings";
 import css from "./page.module.css";
 import { currencyOptions, getCurrencyLabel } from "@/utils/currency";
 import { Currency } from "@/types/Settings";
+import BackButton from "@/components/BackButton/BackButton";
 
 const hourOptions = ["6", "8", "10", "12"];
 const shiftOptions = ["3", "4", "5", "6"];
-
 
 export default function Work() {
   const router = useRouter();

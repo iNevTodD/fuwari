@@ -13,7 +13,7 @@
   --border: rgba(255, 255, 255, 0.10);
 
   --goal-required: #A9C49E;
-  --goal-food: #D98E78;
+  --goal-main: #D98E78;
   --goal-savings: #A58BBF;
   --goal-wish: #E3A977;
 }
@@ -41,6 +41,9 @@ body {
 
 body {
   min-height: 100%;
+  margin: 0 auto;
+  max-width: 375px;
+  min-width: 320px;
   display: flex;
   flex-direction: column;
   background: var(--background);
@@ -53,8 +56,7 @@ body {
   font-family: var(--font-jakarta), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-
+  padding-top: 20px;
 }
 
 .link {

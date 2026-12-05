@@ -4,3 +4,10 @@ export function getMonthKey(): string {
   const month = (currentDate.getMonth() + 1).toString();
   return `${year}-${month.padStart(2, "0")}`;
 }
+
+export function getDateKey(date: Date = new Date()): string {
+  const year = date.getFullYear();
+  const month = (date.getMonth() + 1).toString();
+  const day = date.getDate().toString();
+  return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+}
