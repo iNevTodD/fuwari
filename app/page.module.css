@@ -1,8 +1,5 @@
 .page {
-  min-height: 100vh;
-  max-width: 350px;
   margin: 0 auto;
-  padding: 24px 20px 32px;
   display: flex;
   flex-direction: column;
   gap: 28px;

@@ -40,6 +40,7 @@ export default function Settings() {
         setSettings(userSettings);
       } catch {
         toast.error("Could not load settings");
+        return;
       }
 
       const supabase = createClient();

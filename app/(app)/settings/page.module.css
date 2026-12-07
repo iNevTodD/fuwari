@@ -1,8 +1,6 @@
 .page {
   width: 100%;
-  max-width: 420px;
   margin: 0 auto;
-  padding: 24px 20px 120px;
   display: flex;
   flex-direction: column;
   gap: 20px;

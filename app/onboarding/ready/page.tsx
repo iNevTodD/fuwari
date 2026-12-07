@@ -74,7 +74,7 @@ export default function Ready() {
         whenever you want.
       </p>
 
-      <div className={css.actions}>
+      <div className={`bottomBar ${css.actions}`}>
         <Button type="button" onClick={() => router.push("/home")}>
           Go to my dashboard →
         </Button>

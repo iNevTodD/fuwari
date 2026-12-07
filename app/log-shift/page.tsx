@@ -182,9 +182,11 @@ export default function LogShift() {
             </span>
           </div>
         </Card>
-        <Button variant="primary" type="submit">
-          Add to wallet
-        </Button>
+        <div className="bottomBar">
+          <Button variant="primary" type="submit">
+            Add to wallet
+          </Button>
+        </div>
       </form>
     </main>
   );

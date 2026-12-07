@@ -92,7 +92,7 @@ export default function SignUp() {
       </Button>
 
       <p className={css.footer}>
-        Already have an account?{" "}
+        Already have an account?
         <Link href="/login" className="link">
           Log in
         </Link>

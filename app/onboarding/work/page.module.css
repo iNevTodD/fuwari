@@ -1,36 +1,19 @@
 .page {
-    width: 100%;
-    max-width: 420px;
-    margin: 0 auto;
-    padding: 24px 20px 120px;
     display: flex;
     flex-direction: column;
     gap: 22px;
 }
 
-.actions {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 16px 20px 24px;
-    background: rgba(28, 24, 22, 0.88);
-    border-top: 1px solid var(--border);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    z-index: 10;
-}
-
-.actions button {
+.actions>* {
     width: 100%;
-    max-width: 380px;
-    margin: 0 auto;
+
 }
 
-.header {
+.heading {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 4px;
+    margin-top: 20px;
 }
 
 .title {

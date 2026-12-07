@@ -143,7 +143,7 @@ export default function Goals() {
     <main className={css.page}>
 
       <div className={css.heading}>
-        <h1>What are you working for in this month?</h1>
+        <h1>What are you working in this month?</h1>
         <p>
           Add what matters this month. You can change goals and their order
           anytime.
@@ -273,7 +273,7 @@ export default function Goals() {
           </Button>
         </form>
       </Card>
-      <section className={css.summary}>
+      <section className="bottomBar">
         <div className={css.summaryRow}>
           <p className={css.summaryPlanned}>
             Planned{" "}

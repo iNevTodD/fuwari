@@ -59,7 +59,7 @@ export default function Work() {
 
   return (
     <main className={css.page}>
-      <div className={css.header}>
+      <div className={css.heading}>
         <h1 className={css.title}>Tell us about your work</h1>
         <p className={css.text}>
           We use this to count how many shifts each goal needs.
@@ -147,7 +147,7 @@ export default function Work() {
         </div>
       </Card>
 
-      <div className={css.actions}>
+      <div className={`bottomBar ${css.actions}`}>
         <Button onClick={handleContinue} disabled={loading}>
           Continue
         </Button>
