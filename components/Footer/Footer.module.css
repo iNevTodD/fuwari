@@ -1,7 +1,7 @@
 .nav {
     position: fixed;
-    left: 12px;
-    right: 12px;
+    left: 10px;
+    right: 10px;
     bottom: 14px;
     max-width: 370px;
     margin: 0 auto;
@@ -15,8 +15,8 @@
 }
 
 .list {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    display: flex;
+    justify-content: space-around;
     height: 68px;
 }
 

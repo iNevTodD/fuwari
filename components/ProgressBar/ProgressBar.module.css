@@ -3,6 +3,7 @@
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.10);
     overflow: hidden;
+    min-width: 90px;
 }
 
 .fill {

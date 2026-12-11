@@ -1,0 +1,47 @@
+.heading{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.title{
+font-size: 28px;
+font-weight: 800;
+}
+
+.calendar {
+    display: flex;
+    flex-direction: column;
+}
+
+.weekDays,
+.daysGrid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+}
+
+.weekDays {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.weekDay {
+    display: inline-block;
+    text-align: center;
+    border-radius: 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+    padding-block: 9px;
+}
+
+.weekDay.shiftDay {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-weight: 800;
+}
+
+.daysGrid {}
