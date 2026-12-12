@@ -1,13 +1,18 @@
-.heading{
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 22px;
 }
 
-.title{
-font-size: 28px;
-font-weight: 800;
+.title {
+    font-size: 28px;
+    font-weight: 800;
 }
 
 .calendar {
@@ -44,4 +49,42 @@ font-weight: 800;
     font-weight: 800;
 }
 
-.daysGrid {}
+.historyTitle {
+    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.shift{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.date {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    padding-bottom: 3px;
+    width: 100px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.shiftData {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hours {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.amount{
+    color: var(--success);
+    font-weight: 700;
+    font-size: 16px;
+}

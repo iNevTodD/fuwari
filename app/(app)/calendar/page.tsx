@@ -6,10 +6,15 @@ import { getShifts } from "@/utils/api/shifts";
 import toast from "react-hot-toast";
 import { useEffect, useState } from "react";
 import { Shift } from "@/types/Shift";
+import { getSettings } from "@/utils/api/settings";
+import { Settings } from "@/types/Settings";
+import { getCurrencyLabel } from "@/utils/currency";
 
 export default function Calendar() {
   const date = new Date();
   const [shifts, setShifts] = useState<Shift[] | null>(null);
+  const [allShifts, setAllShifts] = useState<Shift[] | null>(null);
+  const [settings, setSettings] = useState<Settings | null>(null);
 
   const daysOfWeek = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
   const countOfDays = new Date(
@@ -25,17 +30,22 @@ export default function Calendar() {
   const offset = (firstDayOfWeek + 6) % 7;
   const days = Array.from({ length: countOfDays }, (_, i) => i + 1);
   const calendarDays = [...Array(offset).fill(null), ...days];
-
   const currentDate = date.toLocaleDateString("en-US", {
     month: "long",
   });
 
   const shiftsDates = shifts?.map((shift) => new Date(shift.date).getDate());
+  const currency = settings ? getCurrencyLabel(settings.currency) : "";
+
   useEffect(() => {
     const loadData = async () => {
       try {
-        const shiftsData = await getShifts();
-
+        const [userSettings, shiftsData] = await Promise.all([
+          getSettings(),
+          getShifts(),
+        ]);
+        setSettings(userSettings);
+        setAllShifts(shiftsData);
         setShifts(
           shiftsData.filter((shift) => {
             const [year, month] = shift.date.split("-").map(Number);
@@ -55,7 +65,9 @@ export default function Calendar() {
     <main className={css.page}>
       <div className={css.heading}>
         <h1 className={css.title}>{currentDate}</h1>
-        <Button href="./log-shift" variant="primary">Log shift</Button>
+        <Button href="./log-shift" variant="primary">
+          Log shift
+        </Button>
       </div>
       <Card>
         <div className={css.calendar}>
@@ -78,6 +90,28 @@ export default function Calendar() {
           </div>
         </div>
       </Card>
+      <div className={css.history}>
+        <h2 className={css.historyTitle}>History</h2>
+        <div className={css.shift}>
+          {allShifts?.map((shift) => (
+            <Card key={shift.date}>
+              <p className={css.date}>
+                {new Date(shift.date).toLocaleDateString("en-GB", {
+                  day: "2-digit",
+                  month: "short",
+                })}
+              </p>
+              <div className={css.shiftData}>
+                <p className={css.hours}>{shift.hours} h</p>
+                <span className={css.amount}>
+                  + {(shift.hours * shift.amount).toLocaleString("cs-CZ")}{" "}
+                  {currency}
+                </span>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </div>
     </main>
   );
 }
