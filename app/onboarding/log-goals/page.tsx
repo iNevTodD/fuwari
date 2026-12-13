@@ -13,6 +13,8 @@ import { getSettings } from "@/utils/api/settings";
 import { getCurrencyLabel } from "@/utils/currency";
 import ProgressBar from "@/components/ProgressBar/ProgressBar";
 import { useRouter } from "next/navigation";
+import BackButton from "@/components/BackButton/BackButton";
+import { checkUser } from "@/utils/supabase/client";
 
 const goalTypes: GoalType[] = ["wish", "required", "main", "savings"];
 
@@ -25,6 +27,7 @@ export default function Goals() {
   const [inputAmountError, setInputAmountError] = useState("");
   const [settings, setSettings] = useState<SettingsType | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [isRegistered, setIsRegistered] = useState(false);
 
   const [goals, setGoals] = useState<Goal[]>([]);
 
@@ -38,6 +41,8 @@ export default function Goals() {
   useEffect(() => {
     const loadData = async () => {
       try {
+        const registered = await checkUser();
+        setIsRegistered(registered);
         setGoals(await getGoals(getMonthKey()));
         const data = await getSettings();
         setSettings(data);
@@ -73,6 +78,7 @@ export default function Goals() {
       return;
     }
     try {
+      
       if (editingId) {
         await updateGoal(editingId, {
           name: goalName,
@@ -141,7 +147,7 @@ export default function Goals() {
     shiftValue > 0 ? Math.ceil(plannedAmount / shiftValue) : 0;
   return (
     <main className={css.page}>
-
+      <BackButton />
       <div className={css.heading}>
         <h1>What are you working in this month?</h1>
         <p>
@@ -204,7 +210,11 @@ export default function Goals() {
                     <p className={css.goalAmount}>
                       {goal.target.toLocaleString("cs-CZ")} {currency}
                     </p>
-                    <button type="button" onClick={() => handleEdit(goal)}>
+                    <button
+                      className={css.editButton}
+                      type="button"
+                      onClick={() => handleEdit(goal)}
+                    >
                       Edit
                     </button>
                   </div>
@@ -279,7 +289,7 @@ export default function Goals() {
             Planned{" "}
             <span className={css.summaryValue}>
               {plannedAmount.toLocaleString("cs-CZ")}
-            </span>{" "}
+            </span>
             / {salary.toLocaleString("cs-CZ")} {currency}
           </p>
           <p className={css.summaryShifts}>≈ {plannedShifts} shifts</p>
@@ -290,9 +300,9 @@ export default function Goals() {
         <Button
           type="button"
           disabled={goals.length === 0}
-          onClick={() => router.push("/onboarding/ready")}
+          onClick={() => router.push(!isRegistered ? "/onboarding/ready" : "/goals")}
         >
-          Start my month →
+           {isRegistered ? "Save changes" : "Start my month →"}
         </Button>
       </section>
     </main>

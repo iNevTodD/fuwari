@@ -7,7 +7,6 @@
 }
 
 .heading {
-    margin-top: 20px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -129,7 +128,7 @@
 .goalRow {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
 }
 
 .priority {
@@ -181,7 +180,7 @@
 }
 
 .goalAmount {
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 800;
     white-space: nowrap;
 }

@@ -1,0 +1,134 @@
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.title {
+    color: var(--text-primary);
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.time {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.time button {
+    width: calc((100% - 16px)/ 3);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 0 12px;
+    white-space: nowrap;
+}
+
+.time button:hover,
+.time button:focus {
+    background: rgba(210, 157, 132, 0.20);
+    border: 1px solid var(--accent);
+
+}
+
+.goals {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.goalWrapper {
+    display: flex;
+    gap: 14px;
+}
+
+.goalInfo {
+    width: 100%;
+}
+
+.goalInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+}
+
+.goalHeading {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.goalImg {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 800;
+    background: var(--accent);
+    color: var(--on-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.wish {
+    background: rgba(227, 169, 119, 0.16);
+    color: #E3A977;
+}
+
+.required {
+    background: rgba(169, 196, 158, 0.16);
+    color: #A9C49E;
+}
+
+.savings {
+    background: rgba(165, 139, 191, 0.18);
+    color: #A58BBF;
+}
+
+.main {
+    background: rgba(224, 174, 148, 0.16);
+    color: #E0AE94;
+}
+
+.goalData {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.subtitle {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.completedGoals{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.completedGoalInfoWrapper{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0.7;
+
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 16px;
+}

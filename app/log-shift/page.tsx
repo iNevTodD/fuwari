@@ -107,7 +107,7 @@ export default function LogShift() {
               type="button"
               onClick={() => setDate(getDateKey())}
             >
-              Today,{" "}
+              Today,
               {new Date().toLocaleDateString("en-GB", {
                 day: "numeric",
                 month: "short",
