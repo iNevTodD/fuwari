@@ -1,7 +1,7 @@
 import { Goal } from "../types/Goal";
 import { Settings } from "../types/Settings";
 import { Shift } from "../types/Shift";
-import { Distribution } from "../types/Distribution";
+import { Distribution, DistributionItem } from "../types/Distribution";
 
 export const getPercent = (current: number, total: number) =>
   total > 0 ? Math.min((current / total) * 100, 100) : 0;
@@ -33,12 +33,13 @@ export const getWalletBalance = (
 
 export function getLeftToDistribute(
   wallet: number,
-  allocations: Record<string, number>,
+  allocations: DistributionItem[],
 ) {
-  const distributed = Object.values(allocations).reduce(
-    (sum, amount) => sum + amount,
+  const distributed = allocations.reduce(
+    (sum, item) => sum + item.amount,
     0,
   );
+
   return wallet - distributed;
 }
 

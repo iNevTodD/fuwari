@@ -82,7 +82,9 @@ body {
   color: var(--accent-light);
   font-weight: 700;
   transition: color 0.2s ease;
-  text-decoration: underline;
+  text-decoration: none;
+  width: fit-content;
+  display: inline-flex;
 }
 
 .link:hover,

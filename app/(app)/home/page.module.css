@@ -1,5 +1,5 @@
 .page {
-    height: 100dvh;
+    min-height: 100dvh;
     margin-bottom: 110px;
 }
 
@@ -183,12 +183,12 @@
     color: var(--text-primary);
 }
 
-.saving{
+.saving {
     font-size: 16px;
     color: var(--accent-light);
 }
 
-.countRemainingShifts{
+.countRemainingShifts {
     font-size: 14px;
     color: var(--text-muted);
 }

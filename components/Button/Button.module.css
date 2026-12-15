@@ -12,6 +12,7 @@
   transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
 }
 
+
 .primary {
   background: var(--accent);
   color: var(--on-accent);

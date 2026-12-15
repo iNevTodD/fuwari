@@ -1,8 +1,18 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 100dvh;
+    text-align: center;
+    margin-bottom: 110px;
+}
+
 .heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 16px;
+
 }
 
 .title {
@@ -115,13 +125,13 @@
     color: var(--text-primary);
 }
 
-.completedGoals{
+.completedGoals {
     display: flex;
     flex-direction: column;
     gap: 18px;
 }
 
-.completedGoalInfoWrapper{
+.completedGoalInfoWrapper {
     display: flex;
     flex-direction: row;
     justify-content: space-between;

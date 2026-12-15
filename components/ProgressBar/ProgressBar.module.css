@@ -11,3 +11,19 @@
     border-radius: 999px;
     transition: width 0.4s ease;
 }
+
+/* .fill.wish {
+    background: var(--goal-wish);
+}
+
+.fill.required {
+    background: var(--goal-required);
+}
+
+.fill.main {
+    background: var(--goal-main);
+}
+
+.fill.savings {
+    background: var(--goal-savings);
+} */

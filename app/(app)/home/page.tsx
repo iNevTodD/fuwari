@@ -95,7 +95,7 @@ export default function Home() {
         </p>
         {/* <span></span> */}
         <p className={css.shiftsCount}>≈ {doneShifts} shifts</p>
-        <Button variant="primary" type="button">
+        <Button variant="primary" type="button" href="/distribute">
           Distribute Money
         </Button>
       </div>
