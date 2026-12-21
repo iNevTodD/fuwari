@@ -1,16 +1,14 @@
 "use client";
-
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import Input from "@/components/Input/Input";
 import Button from "@/components/Button/Button";
 import Card from "@/components/Card/Card";
-import { saveSettings } from "@/utils/api/settings";
 import css from "./page.module.css";
 import { currencyOptions, getCurrencyLabel } from "@/utils/currency";
 import { Currency } from "@/types/Settings";
-import BackButton from "@/components/BackButton/BackButton";
+import { useEffect, useState } from "react";
+import { saveSettings, getSettings } from "@/utils/api/settings";
 
 const hourOptions = ["6", "8", "10", "12"];
 const shiftOptions = ["3", "4", "5", "6"];
@@ -23,6 +21,29 @@ export default function Work() {
   const [currency, setCurrency] = useState<Currency>("CZK");
   const [rateError, setRateError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [isLoadingSettings, setIsLoadingSettings] = useState(true);
+  const [isEditing, setIsEditing] = useState(false);
+
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const settings = await getSettings();
+        if (settings) {
+          setHourlyRate(String(settings.hourly_rate));
+          setShiftHours(String(settings.shift_hours));
+          setShiftsCount(String(settings.shifts_per_week));
+          setCurrency(settings.currency);
+          setIsEditing(true);
+        }
+      } catch {
+        toast.error("Could not load your settings");
+      } finally {
+        setIsLoadingSettings(false);
+      }
+    };
+
+    loadData();
+  }, []);
 
   const currencyLabel = getCurrencyLabel(currency);
 
@@ -49,9 +70,14 @@ export default function Work() {
         shifts_per_week: Number(shiftsCount),
         currency,
       });
-      router.push("/onboarding/goals");
+
+      if (isEditing) {
+        toast.success("Settings saved");
+      }
+      router.push(isEditing ? "/settings" : "/onboarding/log-goals");
     } catch {
       toast.error("Could not save. Please try again");
+      return;
     } finally {
       setLoading(false);
     }
@@ -148,8 +174,11 @@ export default function Work() {
       </Card>
 
       <div className={`bottomBar ${css.actions}`}>
-        <Button onClick={handleContinue} disabled={loading}>
-          Continue
+        <Button
+          onClick={handleContinue}
+          disabled={loading || isLoadingSettings}
+        >
+          {loading ? "Saving..." : isEditing ? "Save" : "Continue"}
         </Button>
       </div>
     </main>

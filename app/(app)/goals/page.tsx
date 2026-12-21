@@ -50,7 +50,7 @@ export default function Goals() {
     <main className={css.page}>
       <div className={css.heading}>
         <h1 className={css.title}>Goals</h1>
-        <Button variant="primary" href="./onboarding/log-goals">
+        <Button variant="primary" href="/onboarding/log-goals?from=app">
           Add Goal
         </Button>
       </div>
@@ -75,7 +75,7 @@ export default function Goals() {
                     {Math.round(getPercent(goal.saved, goal.target))}%
                   </span>
                 </div>
-                <ProgressBar current={goal.saved} total={goal.target} />
+                <ProgressBar current={goal.saved} total={goal.target} type={goal.type}/>
                 <div className={css.goalData}>
                   <p>
                     {goal.type} · {goal.saved.toLocaleString("cs-CZ")}/
@@ -100,7 +100,7 @@ export default function Goals() {
                 <Check color="green" size={20} strokeWidth={3} />
                 <p className={css.completedGoalName}>{goal.name}</p>
               </div>
-              <p className={css.completedGoalAmount}>{goal.saved} {currency}</p>
+              <p className={css.completedGoalAmount}>{goal.saved.toLocaleString("cs-CZ")} {currency}</p>
             </div>
           </Card>
         ))}

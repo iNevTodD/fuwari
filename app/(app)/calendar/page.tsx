@@ -104,8 +104,7 @@ export default function Calendar() {
               <div className={css.shiftData}>
                 <p className={css.hours}>{shift.hours} h</p>
                 <span className={css.amount}>
-                  + {(shift.hours * shift.amount).toLocaleString("cs-CZ")}{" "}
-                  {currency}
+                  + {shift.amount.toLocaleString("cs-CZ")} {currency}
                 </span>
               </div>
             </Card>

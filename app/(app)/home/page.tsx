@@ -29,6 +29,7 @@ export default function Home() {
   const [name, setName] = useState("");
   const [settings, setSettings] = useState<SettingsType | null>(null);
   const [shifts, setShifts] = useState<Shift[] | null>(null);
+  const [allShifts, setAllShifts] = useState<Shift[]>([]);
   const [distribution, setDistribution] = useState<Distribution[] | null>(null);
   const [goals, setGoals] = useState<Goal[] | null>(null);
 
@@ -37,7 +38,7 @@ export default function Home() {
     year: "numeric",
   });
   const earned = getEarned(shifts ?? []);
-  const walletBalance = getWalletBalance(shifts ?? [], distribution ?? []);
+  const walletBalance = getWalletBalance(allShifts ?? [], distribution ?? []);
   const currency = settings ? getCurrencyLabel(settings.currency) : "";
   const doneShifts = shifts?.length || 0;
   const shiftPlanned = (settings?.shifts_per_week ?? 0) * 4;
@@ -55,6 +56,7 @@ export default function Home() {
           ]);
 
         setSettings(userSettings);
+        setAllShifts(shiftsData);
         setShifts(
           shiftsData.filter((shift) => {
             const [year, month] = shift.date.split("-").map(Number);
@@ -93,8 +95,7 @@ export default function Home() {
         <p className={css.balance}>
           {walletBalance.toLocaleString("cs-CZ")} {currency}
         </p>
-        {/* <span></span> */}
-        <p className={css.shiftsCount}>≈ {doneShifts} shifts</p>
+        <p className={css.shiftsCount}>{doneShifts} shifts worked</p>
         <Button variant="primary" type="button" href="/distribute">
           Distribute Money
         </Button>
@@ -143,7 +144,11 @@ export default function Home() {
                       {goal.saved.toLocaleString("cs-CZ")} /{" "}
                       {goal.target.toLocaleString("cs-CZ")} {currency}
                     </p>
-                    <ProgressBar current={goal.saved} total={goal.target} />
+                    <ProgressBar
+                      current={goal.saved}
+                      total={goal.target}
+                      type={goal.type}
+                    />
                     {settings && (
                       <p className={css.countRemainingShifts}>
                         {getShiftsLeft(goal, settings)} shift(s) left

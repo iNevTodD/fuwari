@@ -14,7 +14,9 @@ export const getFullShiftValue = (settings: Settings) =>
 
 export const getShiftsLeft = (goal: Goal, settings: Settings) => {
   const left = goal.target - goal.saved;
+  const shiftValue = getFullShiftValue(settings);
   if (left <= 0) return 0;
+  if (shiftValue <= 0) return null;
   return Math.ceil(left / getFullShiftValue(settings));
 };
 
@@ -35,10 +37,7 @@ export function getLeftToDistribute(
   wallet: number,
   allocations: DistributionItem[],
 ) {
-  const distributed = allocations.reduce(
-    (sum, item) => sum + item.amount,
-    0,
-  );
+  const distributed = allocations.reduce((sum, item) => sum + item.amount, 0);
 
   return wallet - distributed;
 }

@@ -1,4 +1,5 @@
 "use client";
+import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import css from "./layout.module.css";
 import BackButton from "@/components/BackButton/BackButton";
@@ -7,7 +8,7 @@ interface OnBoardinglayoutProps {
   children: React.ReactNode;
 }
 
-const steps = ["/onboarding/work", "/onboarding/goals"];
+const steps = ["/onboarding/work", "/onboarding/log-goals"];
 
 export default function OnBoardingLayout({ children }: OnBoardinglayoutProps) {
   const pathname = usePathname();
@@ -32,7 +33,7 @@ export default function OnBoardingLayout({ children }: OnBoardinglayoutProps) {
           </div>
         </>
       )}
-      {children}
+      <Suspense>{children}</Suspense>
     </div>
   );
 }

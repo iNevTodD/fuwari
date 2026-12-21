@@ -19,6 +19,8 @@ import { Distribution } from "@/types/Distribution";
 
 export default function LogShift() {
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
+
   const [settings, setSettings] = useState<SettingsType | null>(null);
   const [hours, setHours] = useState("");
   const [overtime, setOvertime] = useState("0");
@@ -77,6 +79,7 @@ export default function LogShift() {
       toast.error("Please select a date");
       return;
     }
+    setLoading(true);
     try {
       await addShift({
         date: date,
@@ -84,14 +87,15 @@ export default function LogShift() {
         note: notes || null,
         amount: earned,
       });
+      toast.success("Shift logged successfully");
+      router.push("/home");
     } catch (error) {
       console.error(error);
       toast.error("Could not log shift");
       return;
+    } finally {
+      setLoading(false);
     }
-    toast.success("Shift logged successfully");
-
-    router.push("/home");
   };
   return (
     <main className={css.page}>
@@ -183,8 +187,8 @@ export default function LogShift() {
           </div>
         </Card>
         <div className="bottomBar">
-          <Button variant="primary" type="submit">
-            Add to wallet
+          <Button variant="primary" type="submit" disabled={loading}>
+            {loading ? "Saving..." : "Add to wallet"}
           </Button>
         </div>
       </form>

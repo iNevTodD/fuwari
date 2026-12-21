@@ -12,14 +12,16 @@ import { useEffect, useState } from "react";
 import { getSettings } from "@/utils/api/settings";
 import { getCurrencyLabel } from "@/utils/currency";
 import ProgressBar from "@/components/ProgressBar/ProgressBar";
-import { useRouter } from "next/navigation";
-import BackButton from "@/components/BackButton/BackButton";
-import { checkUser } from "@/utils/supabase/client";
+import { useRouter, useSearchParams } from "next/navigation";
 
 const goalTypes: GoalType[] = ["wish", "required", "main", "savings"];
 
 export default function Goals() {
   const router = useRouter();
+
+  const searchParams = useSearchParams();
+  const fromApp = searchParams.get("from") === "app";
+
   const [goalName, setGoalName] = useState("");
   const [amount, setAmount] = useState("");
   const [goalType, setGoalType] = useState<GoalType>("wish");
@@ -41,8 +43,6 @@ export default function Goals() {
   useEffect(() => {
     const loadData = async () => {
       try {
-        const registered = await checkUser();
-        setIsRegistered(registered);
         setGoals(await getGoals(getMonthKey()));
         const data = await getSettings();
         setSettings(data);
@@ -78,7 +78,6 @@ export default function Goals() {
       return;
     }
     try {
-      
       if (editingId) {
         await updateGoal(editingId, {
           name: goalName,
@@ -147,7 +146,6 @@ export default function Goals() {
     shiftValue > 0 ? Math.ceil(plannedAmount / shiftValue) : 0;
   return (
     <main className={css.page}>
-      <BackButton />
       <div className={css.heading}>
         <h1>What are you working in this month?</h1>
         <p>
@@ -300,9 +298,9 @@ export default function Goals() {
         <Button
           type="button"
           disabled={goals.length === 0}
-          onClick={() => router.push(!isRegistered ? "/onboarding/ready" : "/goals")}
+          onClick={() => router.push(fromApp ? "/goals" : "/onboarding/ready")}
         >
-           {isRegistered ? "Save changes" : "Start my month →"}
+          {fromApp ? "Save changes" : "Start my month →"}
         </Button>
       </section>
     </main>

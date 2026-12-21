@@ -98,7 +98,7 @@ export default function Settings() {
       <Card>
         <ul className={css.list}>
           <li>
-            <Link href="/onboarding/goals" className={css.row}>
+            <Link href="/onboarding/log-goals?from=app" className={css.row}>
               <span>Plan next month</span>
               <span className={css.value}>›</span>
             </Link>

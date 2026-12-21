@@ -7,7 +7,6 @@ import css from "./Footer.module.css";
 const tabs = [
   { href: "/home", label: "Home" },
   { href: "/goals", label: "Goals" },
-  { href: "/wallet", label: "Wallet" },
   { href: "/calendar", label: "Calendar" },
   { href: "/settings", label: "Settings" },
 ];

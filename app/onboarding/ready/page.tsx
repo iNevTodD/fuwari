@@ -12,7 +12,6 @@ import { getCurrencyLabel } from "@/utils/currency";
 import { Goal } from "@/types/Goal";
 import { Settings as SettingsType } from "@/types/Settings";
 import Card from "@/components/Card/Card";
-import BackButton from "@/components/BackButton/BackButton";
 
 export default function Ready() {
   const router = useRouter();
@@ -42,9 +41,6 @@ export default function Ready() {
 
   return (
     <main className={css.page}>
-      <div className={css.backBtn}>
-        <BackButton />
-      </div>
       <div className={css.checkCircle}>
         <Check size={95} strokeWidth={2.5} color="var(--accent)" />
       </div>

@@ -1,4 +1,4 @@
-export type GoalType = "required" | "savings" | "wish" | "main";
+export type GoalType = "required" | "savings" | "wish" | "main" | "completed";
 
 export interface Goal {
   id: string;

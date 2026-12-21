@@ -24,6 +24,8 @@ import Button from "@/components/Button/Button";
 import ProgressBar from "@/components/ProgressBar/ProgressBar";
 
 export default function Distribute() {
+  const [loading, setLoading] = useState(false);
+
   const [shifts, setShifts] = useState<Shift[] | null>(null);
   const [distribution, setDistribution] = useState<Distribution[] | null>(null);
   const [settings, setSettings] = useState<Settings | null>(null);
@@ -33,8 +35,6 @@ export default function Distribute() {
   );
 
   const currency = getCurrencyLabel(settings?.currency ?? "USD");
-  const distributedItems =
-    distribution?.flatMap((distribution) => distribution.items) ?? [];
 
   const walletBalance = getWalletBalance(shifts ?? [], distribution ?? []);
   const distributing = distributeItems.reduce(
@@ -66,10 +66,15 @@ export default function Distribute() {
   }, []);
 
   const handleDistribute = (goalId: string, amount: number) => {
-    setDistributeItems((prev) => [
-      ...prev.filter((item) => item.goal_id !== goalId),
-      { goal_id: goalId, amount },
-    ]);
+    setDistributeItems((prev) => {
+      const withoutGoal = prev.filter((item) => item.goal_id !== goalId);
+
+      if (amount === 0) {
+        return withoutGoal;
+      }
+
+      return [...withoutGoal, { goal_id: goalId, amount }];
+    });
   };
 
   const handleSavingDistributions = async () => {
@@ -86,6 +91,7 @@ export default function Distribute() {
       toast.error("Not enough money in your wallet");
       return;
     }
+    setLoading(true);
     try {
       await addDistribution(distributeItems);
       const [updatedDistribution, updatedGoals] = await Promise.all([
@@ -99,6 +105,8 @@ export default function Distribute() {
     } catch (error) {
       toast.error("Something went wrong...");
       console.error(error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -139,6 +147,10 @@ export default function Distribute() {
               <div className={css.amountInput}>
                 <input
                   id={goal.id}
+                  value={
+                    distributeItems.find((d) => d.goal_id === goal.id)
+                      ?.amount ?? ""
+                  }
                   type="number"
                   onChange={(e) =>
                     handleDistribute(goal.id, Number(e.target.value))
@@ -181,7 +193,7 @@ export default function Distribute() {
           type="button"
           onClick={handleSavingDistributions}
         >
-          Fill my goals
+          {loading ? "Saving..." : "Fill my goals"}
         </Button>
       </div>
     </main>
