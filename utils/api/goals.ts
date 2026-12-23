@@ -6,7 +6,8 @@ export const getGoals = async (month: string): Promise<Goal[]> => {
   const { data, error } = await supabase
     .from("goals")
     .select("*")
-    .eq("month", month)
+    .lte("start_month", month)
+    .gte("end_month", month)
     .order("priority");
   if (error) throw error;
   return data;

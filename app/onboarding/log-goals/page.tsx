@@ -1,10 +1,10 @@
 "use client";
 import css from "./page.module.css";
-import { GoalType, Goal } from "@/types/Goal";
+import { GoalType, GoalMode, Goal } from "@/types/Goal";
 import { addGoal, getGoals, updateGoal, deleteGoal } from "@/utils/api/goals";
 import Card from "@/components/Card/Card";
 import Input from "@/components/Input/Input";
-import { getMonthKey } from "@/utils/format";
+import { getMonthKey, addMonthsToKey, getMonthsCount } from "@/utils/format";
 import Button from "@/components/Button/Button";
 import toast from "react-hot-toast";
 import { Settings as SettingsType } from "@/types/Settings";
@@ -20,6 +20,16 @@ import {
 } from "@/utils/calculations";
 
 const goalTypes: GoalType[] = ["wish", "required", "main", "savings"];
+const periodOptions = [
+  { value: 1, label: "1 month" },
+  { value: 3, label: "3 months" },
+  { value: 12, label: "Year" },
+];
+
+const modeOptions: { value: GoalMode; label: string }[] = [
+  { value: "whole", label: "All at once" },
+  { value: "monthly", label: "Monthly parts" },
+];
 
 export default function Goals() {
   const router = useRouter();
@@ -30,11 +40,12 @@ export default function Goals() {
   const [goalName, setGoalName] = useState("");
   const [amount, setAmount] = useState("");
   const [goalType, setGoalType] = useState<GoalType>("wish");
+  const [period, setPeriod] = useState(1);
+  const [mode, setMode] = useState<GoalMode>("whole");
   const [inputNameError, setInputNameError] = useState("");
   const [inputAmountError, setInputAmountError] = useState("");
   const [settings, setSettings] = useState<SettingsType | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [isRegistered, setIsRegistered] = useState(false);
 
   const [goals, setGoals] = useState<Goal[]>([]);
 
@@ -43,6 +54,8 @@ export default function Goals() {
     setGoalName(goal.name);
     setGoalType(goal.type);
     setEditingId(goal.id);
+    setPeriod(getMonthsCount(goal.start_month, goal.end_month));
+    setMode(goal.mode);
   };
 
   useEffect(() => {
@@ -63,7 +76,7 @@ export default function Goals() {
   const shiftValue = settings ? getFullShiftValue(settings) : 0;
   const shiftPlanned = settings ? getPlannedShifts(settings) : 0;
   const salary = settings ? getMonthlyIncome(settings) : 0;
-  
+
   const currency = getCurrencyLabel(settings?.currency ?? "");
 
   const isEditing = editingId !== null;
@@ -81,23 +94,24 @@ export default function Goals() {
       setInputAmountError("Enter an amount greater than 0");
       return;
     }
+    const startMonth = getMonthKey();
+    const endMonth = addMonthsToKey(startMonth, period - 1);
+    const goalMode = period > 1 ? mode : "whole";
+
     try {
       if (editingId) {
-        await updateGoal(editingId, {
+        const changes = {
           name: goalName,
           type: goalType,
           target: Number(amount),
-        });
+          start_month: startMonth,
+          end_month: endMonth,
+          mode: goalMode,
+        };
+        await updateGoal(editingId, changes);
         setGoals(
           goals.map((goal) =>
-            goal.id === editingId
-              ? {
-                  ...goal,
-                  name: goalName,
-                  type: goalType,
-                  target: Number(amount),
-                }
-              : goal,
+            goal.id === editingId ? { ...goal, ...changes } : goal,
           ),
         );
       } else {
@@ -105,7 +119,10 @@ export default function Goals() {
           name: goalName,
           type: goalType,
           target: Number(amount),
-          month: getMonthKey(),
+          month: startMonth,
+          start_month: startMonth,
+          end_month: endMonth,
+          mode: goalMode,
           priority: goals.length + 1,
           saved: 0,
           link: null,
@@ -143,6 +160,8 @@ export default function Goals() {
     setEditingId(null);
     setInputNameError("");
     setInputAmountError("");
+    setPeriod(1);
+    setMode("whole");
   };
 
   const plannedAmount = goals.reduce((sum, goal) => sum + goal.target, 0);
@@ -151,7 +170,7 @@ export default function Goals() {
   return (
     <main className={css.page}>
       <div className={css.heading}>
-        <h1>What are you working in this month?</h1>
+        <h1>What are you working for this month?</h1>
         <p>
           Add what matters this month. You can change goals and their order
           anytime.
@@ -265,9 +284,40 @@ export default function Goals() {
             ))}
           </ul>
 
+          <p className={css.label}>Period</p>
+          <ul className={css.goalTypeList}>
+            {periodOptions.map((option) => (
+              <li key={option.value} className={css.type}>
+                <Button
+                  variant={period === option.value ? "primary" : "secondary"}
+                  onClick={() => setPeriod(option.value)}
+                >
+                  {option.label}
+                </Button>
+              </li>
+            ))}
+          </ul>
+
+          {period > 1 && (
+            <>
+              <p className={css.label}>How to save</p>
+              <ul className={css.goalTypeList}>
+                {modeOptions.map((option) => (
+                  <li key={option.value} className={css.type}>
+                    <Button
+                      variant={mode === option.value ? "primary" : "secondary"}
+                      onClick={() => setMode(option.value)}
+                    >
+                      {option.label}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
           {editingId && (
             <div className={css.editActions}>
-              {" "}
               <Button type="button" variant="secondary" onClick={resetForm}>
                 Cancel
               </Button>
