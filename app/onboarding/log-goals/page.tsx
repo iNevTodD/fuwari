@@ -13,6 +13,11 @@ import { getSettings } from "@/utils/api/settings";
 import { getCurrencyLabel } from "@/utils/currency";
 import ProgressBar from "@/components/ProgressBar/ProgressBar";
 import { useRouter, useSearchParams } from "next/navigation";
+import {
+  getFullShiftValue,
+  getPlannedShifts,
+  getMonthlyIncome,
+} from "@/utils/calculations";
 
 const goalTypes: GoalType[] = ["wish", "required", "main", "savings"];
 
@@ -55,11 +60,10 @@ export default function Goals() {
     loadData();
   }, []);
 
-  const shiftValue = settings ? settings.hourly_rate * settings.shift_hours : 0;
-  const shiftPlanned = settings
-    ? Math.round(settings.shifts_per_week * 4.33)
-    : 0;
-  const salary = shiftPlanned * shiftValue;
+  const shiftValue = settings ? getFullShiftValue(settings) : 0;
+  const shiftPlanned = settings ? getPlannedShifts(settings) : 0;
+  const salary = settings ? getMonthlyIncome(settings) : 0;
+  
   const currency = getCurrencyLabel(settings?.currency ?? "");
 
   const isEditing = editingId !== null;

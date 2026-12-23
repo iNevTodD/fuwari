@@ -9,6 +9,7 @@ import { currencyOptions, getCurrencyLabel } from "@/utils/currency";
 import { Currency } from "@/types/Settings";
 import { useEffect, useState } from "react";
 import { saveSettings, getSettings } from "@/utils/api/settings";
+import { WEEKS_PER_MONTH } from "@/utils/calculations";
 
 const hourOptions = ["6", "8", "10", "12"];
 const shiftOptions = ["3", "4", "5", "6"];
@@ -48,7 +49,7 @@ export default function Work() {
   const currencyLabel = getCurrencyLabel(currency);
 
   const monthlyIncome = Math.round(
-    Number(hourlyRate) * Number(shiftHours) * Number(shiftsCount) * 4.33,
+    Number(hourlyRate) * Number(shiftHours) * Number(shiftsCount) * WEEKS_PER_MONTH,
   );
 
   const handleContinue = async () => {

@@ -9,6 +9,7 @@ import { Shift } from "@/types/Shift";
 import { getSettings } from "@/utils/api/settings";
 import { Settings } from "@/types/Settings";
 import { getCurrencyLabel } from "@/utils/currency";
+import { parseDateKey } from "@/utils/format";
 
 export default function Calendar() {
   const date = new Date();
@@ -34,7 +35,7 @@ export default function Calendar() {
     month: "long",
   });
 
-  const shiftsDates = shifts?.map((shift) => new Date(shift.date).getDate());
+  const shiftsDates = shifts?.map((shift) => parseDateKey(shift.date).getDate());
   const currency = settings ? getCurrencyLabel(settings.currency) : "";
 
   useEffect(() => {
@@ -65,7 +66,7 @@ export default function Calendar() {
     <main className={css.page}>
       <div className={css.heading}>
         <h1 className={css.title}>{currentDate}</h1>
-        <Button href="./log-shift" variant="primary">
+        <Button href="/log-shift" variant="primary">
           Log shift
         </Button>
       </div>
@@ -94,9 +95,9 @@ export default function Calendar() {
         <h2 className={css.historyTitle}>History</h2>
         <div className={css.shift}>
           {allShifts?.map((shift) => (
-            <Card key={shift.date}>
+            <Card key={shift.id}>
               <p className={css.date}>
-                {new Date(shift.date).toLocaleDateString("en-GB", {
+                {parseDateKey(shift.date).toLocaleDateString("en-GB", {
                   day: "2-digit",
                   month: "short",
                 })}

@@ -12,6 +12,7 @@ import { getCurrencyLabel } from "@/utils/currency";
 import { Goal } from "@/types/Goal";
 import { Settings as SettingsType } from "@/types/Settings";
 import Card from "@/components/Card/Card";
+import { getFullShiftValue } from "@/utils/calculations";
 
 export default function Ready() {
   const router = useRouter();
@@ -33,7 +34,7 @@ export default function Ready() {
   }, []);
 
   const plannedAmount = goals.reduce((sum, goal) => sum + goal.target, 0);
-  const shiftValue = settings ? settings.hourly_rate * settings.shift_hours : 0;
+  const shiftValue = settings ? getFullShiftValue(settings) : 0;
   const plannedShifts =
     shiftValue > 0 ? Math.ceil(plannedAmount / shiftValue) : 0;
   const currency = getCurrencyLabel(settings?.currency ?? "");

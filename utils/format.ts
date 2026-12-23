@@ -11,3 +11,8 @@ export function getDateKey(date: Date = new Date()): string {
   const day = date.getDate().toString();
   return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
 }
+
+export function parseDateKey(dateKey: string) : Date{
+  const [year, month, day] = dateKey.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}

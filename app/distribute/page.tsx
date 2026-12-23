@@ -4,9 +4,7 @@ import { useEffect, useState } from "react";
 import BackButton from "@/components/BackButton/BackButton";
 import {
   getWalletBalance,
-  getLeftToDistribute,
   getShiftsLeft,
-  getPercent,
 } from "@/utils/calculations";
 import { getDistributions, addDistribution } from "@/utils/api/distributions";
 import { Distribution, DistributionItem } from "@/types/Distribution";

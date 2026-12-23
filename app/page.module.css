@@ -69,3 +69,7 @@
   flex-direction: column;
   gap: 12px;
 }
+
+.actions a {
+  width: 100%;
+}

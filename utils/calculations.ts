@@ -1,13 +1,15 @@
-import { Goal } from "../types/Goal";
-import { Settings } from "../types/Settings";
-import { Shift } from "../types/Shift";
-import { Distribution, DistributionItem } from "../types/Distribution";
+import { Goal } from "@/types/Goal";
+import { Settings } from "@/types/Settings";
+import { Shift } from "@/types/Shift";
+import { Distribution } from "@/types/Distribution";
+
+export const WEEKS_PER_MONTH = 4.33;
+
+export const getPlannedShifts = (settings: Settings) => 
+  Math.round(settings.shifts_per_week * WEEKS_PER_MONTH);
 
 export const getPercent = (current: number, total: number) =>
   total > 0 ? Math.min((current / total) * 100, 100) : 0;
-
-export const getShiftAmount = (hours: number, hourlyRate: number) =>
-  hours * hourlyRate;
 
 export const getFullShiftValue = (settings: Settings) =>
   settings.shift_hours * settings.hourly_rate;
@@ -17,7 +19,7 @@ export const getShiftsLeft = (goal: Goal, settings: Settings) => {
   const shiftValue = getFullShiftValue(settings);
   if (left <= 0) return 0;
   if (shiftValue <= 0) return null;
-  return Math.ceil(left / getFullShiftValue(settings));
+  return Math.ceil(left / shiftValue);
 };
 
 export const getEarned = (shifts: Shift[]) =>
@@ -33,16 +35,6 @@ export const getWalletBalance = (
   distributions: Distribution[],
 ) => getEarned(shifts) - getDistributed(distributions);
 
-export function getLeftToDistribute(
-  wallet: number,
-  allocations: DistributionItem[],
-) {
-  const distributed = allocations.reduce((sum, item) => sum + item.amount, 0);
-
-  return wallet - distributed;
-}
-
 export function getMonthlyIncome(settings: Settings) {
-  const shiftValue = settings.shift_hours * settings.hourly_rate;
-  return Math.round(shiftValue * settings.shifts_per_week * 4);
+  return Math.round(getFullShiftValue(settings) * getPlannedShifts(settings));
 }

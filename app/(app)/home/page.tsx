@@ -17,6 +17,7 @@ import {
   getMonthlyIncome,
   getPercent,
   getShiftsLeft,
+  getPlannedShifts,
 } from "@/utils/calculations";
 import { Distribution } from "@/types/Distribution";
 import { getDistributions } from "@/utils/api/distributions";
@@ -41,7 +42,7 @@ export default function Home() {
   const walletBalance = getWalletBalance(allShifts ?? [], distribution ?? []);
   const currency = settings ? getCurrencyLabel(settings.currency) : "";
   const doneShifts = shifts?.length || 0;
-  const shiftPlanned = (settings?.shifts_per_week ?? 0) * 4;
+  const shiftPlanned = settings ? getPlannedShifts(settings) : 0;
   const monthlyIncome = settings ? getMonthlyIncome(settings) : 0;
 
   useEffect(() => {
@@ -106,7 +107,7 @@ export default function Home() {
           <li className={css.overviewItem}>
             <h3 className={css.value}>
               {doneShifts}
-              <span className={css.allShifts}> / {shiftPlanned}</span>
+              <span className={css.allShifts}> / ≈{shiftPlanned}</span>
             </h3>
             <p className={css.item}>Shifts done</p>
             <ProgressBar current={doneShifts} total={shiftPlanned} />
