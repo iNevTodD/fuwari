@@ -22,7 +22,9 @@ import { Distribution } from "@/types/Distribution";
 
 export default function Goals() {
   const date = new Date();
-  const currentMonth = date.toLocaleString("en-US", { month: "long" });
+  const currentMonth = date.toLocaleDateString("en-GB", {
+    month: "short",
+  });
 
   const [goals, setGoals] = useState<Goal[] | null>(null);
   const [settings, setSettings] = useState<Settings | null>(null);
