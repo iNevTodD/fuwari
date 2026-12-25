@@ -31,11 +31,13 @@ export default function Calendar() {
   const offset = (firstDayOfWeek + 6) % 7;
   const days = Array.from({ length: countOfDays }, (_, i) => i + 1);
   const calendarDays = [...Array(offset).fill(null), ...days];
-  const currentDate = date.toLocaleDateString("en-US", {
+  const currentDate = date.toLocaleDateString("en-GB", {
     month: "long",
   });
 
-  const shiftsDates = shifts?.map((shift) => parseDateKey(shift.date).getDate());
+  const shiftsDates = shifts?.map((shift) =>
+    parseDateKey(shift.date).getDate(),
+  );
   const currency = settings ? getCurrencyLabel(settings.currency) : "";
 
   useEffect(() => {
@@ -62,6 +64,21 @@ export default function Calendar() {
     loadData();
   }, []);
 
+  const getDayClassName = (day: number, index: number) => {
+    const isWeekend = index % 7 >= 5;
+    const isToday = day === date.getDate();
+    const hasShift = shiftsDates?.includes(day);
+
+    return [
+      css.day,
+      isWeekend && css.weekend,
+      hasShift && css.shiftDay,
+      isToday && css.today,
+    ]
+      .filter(Boolean)
+      .join(" ");
+  };
+
   return (
     <main className={css.page}>
       <div className={css.heading}>
@@ -80,37 +97,57 @@ export default function Calendar() {
             ))}
           </div>
           <div className={css.daysGrid}>
-            {calendarDays.map((day, index) => (
-              <span
-                key={index}
-                className={`${css.weekDay} ${shiftsDates?.includes(day) ? css.shiftDay : ""}`}
-              >
-                {day}
-              </span>
-            ))}
+            {calendarDays.map((day, index) =>
+              day === null ? (
+                <span key={index} />
+              ) : (
+                <span key={index} className={getDayClassName(day, index)}>
+                  {day}
+                </span>
+              ),
+            )}
           </div>
         </div>
       </Card>
       <div className={css.history}>
         <h2 className={css.historyTitle}>History</h2>
-        <div className={css.shift}>
-          {allShifts?.map((shift) => (
-            <Card key={shift.id}>
-              <p className={css.date}>
-                {parseDateKey(shift.date).toLocaleDateString("en-GB", {
-                  day: "2-digit",
-                  month: "short",
-                })}
-              </p>
-              <div className={css.shiftData}>
-                <p className={css.hours}>{shift.hours} h</p>
-                <span className={css.amount}>
-                  + {shift.amount.toLocaleString("cs-CZ")} {currency}
-                </span>
-              </div>
-            </Card>
-          ))}
-        </div>
+        <ul className={css.historyList}>
+          {allShifts?.map((shift) => {
+            const shiftDate = parseDateKey(shift.date);
+
+            return (
+              <li key={shift.id}>
+                <Card>
+                  <div className={css.shiftRow}>
+                    <div className={css.dateBadge}>
+                      <span className={css.badgeDay}>
+                        {shiftDate.getDate()}
+                      </span>
+                      <span className={css.badgeMonth}>
+                        {shiftDate.toLocaleDateString("en-GB", {
+                          month: "short",
+                        })}
+                      </span>
+                    </div>
+
+                    <div className={css.shiftInfo}>
+                      <p className={css.weekday}>
+                        {shiftDate.toLocaleDateString("en-GB", {
+                          weekday: "long",
+                        })}
+                      </p>
+                      <p className={css.shiftMeta}>{shift.hours} h</p>
+                    </div>
+
+                    <span className={css.amount}>
+                      + {shift.amount.toLocaleString("cs-CZ")} {currency}
+                    </span>
+                  </div>
+                </Card>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </main>
   );

@@ -23,8 +23,7 @@
     flex-direction: column;
 }
 
-.weekDays,
-.daysGrid {
+.weekDays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 3px;
@@ -52,11 +51,119 @@
     font-weight: 800;
 }
 
+.daysGrid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-primary);
+    background: var(--surface);
+}
+
+.weekend {
+    font-weight: 400;
+    color: var(--text-muted);
+    background: transparent;
+}
+
+.shiftDay {
+    color: var(--on-accent);
+    background: var(--accent);
+    font-weight: 800;
+}
+
+.today {
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.shiftDay.today {
+    box-shadow: inset 0 0 0 2px var(--accent-light);
+}
+
 .historyTitle {
     margin-bottom: 12px;
     font-size: 20px;
     font-weight: 700;
     text-align: start;
+}
+
+.historyList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+}
+
+.shiftRow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.dateBadge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.badgeDay {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-primary);
+}
+
+.badgeMonth {
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.shiftInfo {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.weekday {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.shiftMeta {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.amount {
+    flex-shrink: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--success);
 }
 
 .shift {
