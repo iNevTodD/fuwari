@@ -108,16 +108,14 @@ export default function Goals() {
                 />
                 <div className={css.goalData}>
                   <p>
-                    {goal.type} · {goal.saved.toLocaleString("cs-CZ")}/
+                    {goal.type} · {goal.saved.toLocaleString("cs-CZ")} /{" "}
                     {goal.target.toLocaleString("cs-CZ")} {currency}
                   </p>
                   {settings && (
-                    <p className={css.countRemainingShifts}>
-                      {getShiftsLeft(goal, settings) ?? "—"} shift(s) left
-                    </p>
+                    <p>{getShiftsLeft(goal, settings) ?? "—"} shift(s) left</p>
                   )}
                   {goal.mode === "monthly" && (
-                    <p className={css.countRemainingShifts}>
+                    <p className={css.monthLeft}>
                       This month:{" "}
                       {getLeftThisMonth(
                         goal,

@@ -165,7 +165,7 @@ export default function Distribute() {
             </div>
             <div className={css.goalStats}>
               <p>
-                {goal.saved.toLocaleString("cs-CZ")}/
+                {goal.saved.toLocaleString("cs-CZ")} /{" "}
                 {goal.target.toLocaleString("cs-CZ")} {currency}
               </p>
               {settings && (
@@ -174,7 +174,7 @@ export default function Distribute() {
                 </p>
               )}
               {goal.mode === "monthly" && (
-                <p className={css.countRemainingShifts}>
+                <p className={css.monthLeft}>
                   This month:{" "}
                   {getLeftThisMonth(
                     goal,

@@ -1,10 +1,10 @@
 .page {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: stretch;
     min-height: 100dvh;
     text-align: center;
-    margin-bottom: 110px;
 }
 
 .heading {
@@ -61,7 +61,8 @@
 .goals {
     display: flex;
     flex-direction: column;
-    gap: 12px
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
 .goalInfo {
@@ -113,10 +114,20 @@
 
 .goalStats {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    font-size: 12px;
+    align-items: baseline;
+    gap: 4px 12px;
+    font-size: 13px;
     color: var(--text-muted);
     margin-bottom: 10px;
+}
+
+.monthLeft {
+    flex-basis: 100%;
+    font-weight: 600;
+    color: var(--accent-light);
+    text-align: left;
 }
 
 .distrbuteInfo {
