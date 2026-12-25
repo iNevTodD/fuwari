@@ -92,21 +92,6 @@ export default function Settings() {
         </ul>
       </Card>
     </section>
-
-    <section className={css.section}>
-      <h2 className={css.sectionTitle}>Month</h2>
-      <Card>
-        <ul className={css.list}>
-          <li>
-            <Link href="/onboarding/log-goals?from=app" className={css.row}>
-              <span>Plan next month</span>
-              <span className={css.value}>›</span>
-            </Link>
-          </li>
-        </ul>
-      </Card>
-    </section>
-
     <Button variant="secondary" onClick={handleLogout}>
       Log out
     </Button>
