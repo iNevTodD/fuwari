@@ -17,7 +17,10 @@ import {
   getFullShiftValue,
   getPlannedShifts,
   getMonthlyIncome,
+  getMonthTarget,
 } from "@/utils/calculations";
+import { getDistributions } from "@/utils/api/distributions";
+import { Distribution } from "@/types/Distribution";
 
 const goalTypes: GoalType[] = ["wish", "required", "main", "savings"];
 const periodOptions = [
@@ -46,8 +49,11 @@ export default function Goals() {
   const [inputAmountError, setInputAmountError] = useState("");
   const [settings, setSettings] = useState<SettingsType | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [distributions, setDistributions] = useState<Distribution[]>([]);
 
   const [goals, setGoals] = useState<Goal[]>([]);
+
+  const monthKey = getMonthKey();
 
   const handleEdit = (goal: Goal) => {
     setAmount(String(goal.target));
@@ -61,9 +67,14 @@ export default function Goals() {
   useEffect(() => {
     const loadData = async () => {
       try {
-        setGoals(await getGoals(getMonthKey()));
-        const data = await getSettings();
-        setSettings(data);
+        const [settingsData, goalsData, distributionsData] = await Promise.all([
+          getSettings(),
+          getGoals(monthKey),
+          getDistributions(),
+        ]);
+        setGoals(goalsData);
+        setSettings(settingsData);
+        setDistributions(distributionsData);
       } catch (error) {
         console.error(error);
         toast.error("Could not load your data");
@@ -164,9 +175,19 @@ export default function Goals() {
     setMode("whole");
   };
 
-  const plannedAmount = goals.reduce((sum, goal) => sum + goal.target, 0);
+  const plannedAmount = goals.reduce(
+    (sum, goal) => sum + getMonthTarget(goal, distributions, monthKey),
+    0,
+  );
   const plannedShifts =
     shiftValue > 0 ? Math.ceil(plannedAmount / shiftValue) : 0;
+
+  const getGoalShiftsText = (goal: Goal) => {
+    const monthTarget = getMonthTarget(goal, distributions, monthKey);
+    if (monthTarget === 0) return "anytime";
+    return `≈ ${Math.ceil(monthTarget / shiftValue)} shift(s)`;
+  };
+
   return (
     <main className={css.page}>
       <div className={css.heading}>
@@ -220,11 +241,7 @@ export default function Goals() {
                           {goal.type}
                         </span>
                         <p className={css.goalShifts}>
-                          ≈
-                          {shiftValue > 0
-                            ? Math.ceil(goal.target / shiftValue)
-                            : "—"}{" "}
-                          shift(s)
+                          {getGoalShiftsText(goal)}
                         </p>
                       </div>
                     </div>

@@ -5,6 +5,7 @@ import BackButton from "@/components/BackButton/BackButton";
 import {
   getWalletBalance,
   getShiftsLeft,
+  getLeftThisMonth,
 } from "@/utils/calculations";
 import { getDistributions, addDistribution } from "@/utils/api/distributions";
 import { Distribution, DistributionItem } from "@/types/Distribution";
@@ -33,6 +34,7 @@ export default function Distribute() {
   );
 
   const currency = getCurrencyLabel(settings?.currency ?? "USD");
+  const monthKey = getMonthKey();
 
   const walletBalance = getWalletBalance(shifts ?? [], distribution ?? []);
   const distributing = distributeItems.reduce(
@@ -56,8 +58,7 @@ export default function Distribute() {
         setSettings(userSettings);
         setGoals(goalsData);
       } catch {
-        toast.error("Could not load settings");
-        return;
+        toast.error("Could not load your data");
       }
     };
     loadData();
@@ -167,9 +168,22 @@ export default function Distribute() {
                 {goal.saved.toLocaleString("cs-CZ")}/
                 {goal.target.toLocaleString("cs-CZ")} {currency}
               </p>
-              <p>
-                {settings ? getShiftsLeft(goal, settings) : 0} shift(s) left
-              </p>
+              {settings && (
+                <p className={css.countRemainingShifts}>
+                  {getShiftsLeft(goal, settings) ?? "—"} shift(s) left
+                </p>
+              )}
+              {goal.mode === "monthly" && (
+                <p className={css.countRemainingShifts}>
+                  This month:{" "}
+                  {getLeftThisMonth(
+                    goal,
+                    distribution ?? [],
+                    monthKey,
+                  ).toLocaleString("cs-CZ")}{" "}
+                  {currency} left
+                </p>
+              )}
             </div>
             <ProgressBar
               current={goal.saved}
@@ -190,6 +204,7 @@ export default function Distribute() {
           variant="primary"
           type="button"
           onClick={handleSavingDistributions}
+          disabled={loading}
         >
           {loading ? "Saving..." : "Fill my goals"}
         </Button>

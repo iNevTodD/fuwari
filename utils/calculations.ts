@@ -2,10 +2,11 @@ import { Goal } from "@/types/Goal";
 import { Settings } from "@/types/Settings";
 import { Shift } from "@/types/Shift";
 import { Distribution } from "@/types/Distribution";
+import { getMonthsCount } from "@/utils/format";
 
 export const WEEKS_PER_MONTH = 4.33;
 
-export const getPlannedShifts = (settings: Settings) => 
+export const getPlannedShifts = (settings: Settings) =>
   Math.round(settings.shifts_per_week * WEEKS_PER_MONTH);
 
 export const getPercent = (current: number, total: number) =>
@@ -38,3 +39,41 @@ export const getWalletBalance = (
 export function getMonthlyIncome(settings: Settings) {
   return Math.round(getFullShiftValue(settings) * getPlannedShifts(settings));
 }
+
+export const getSavedInMonth = (
+  goalId: string,
+  distributions: Distribution[],
+  monthKey: string,
+) =>
+  distributions
+    .filter((d) => d.date.startsWith(monthKey))
+    .flatMap((d) => d.items)
+    .filter((item) => item.goal_id === goalId)
+    .reduce((sum, item) => sum + item.amount, 0);
+
+export const getMonthTarget = (
+  goal: Goal,
+  distributions: Distribution[],
+  monthKey: string,
+) => {
+  if (goal.start_month === goal.end_month) return goal.target;
+
+  if (goal.mode === "whole") return 0;
+
+  const savedThisMonth = getSavedInMonth(goal.id, distributions, monthKey);
+  const savedBefore = goal.saved - savedThisMonth;
+  const remaining = Math.max(goal.target - savedBefore, 0);
+  const monthsLeft = getMonthsCount(monthKey, goal.end_month);
+
+  return Math.ceil(remaining / monthsLeft);
+};
+
+export const getLeftThisMonth = (
+  goal: Goal,
+  distributions: Distribution[],
+  monthKey: string,
+) => {
+  const monthTarget = getMonthTarget(goal, distributions, monthKey);
+  const savedThisMonth = getSavedInMonth(goal.id, distributions, monthKey);
+  return Math.max(monthTarget - savedThisMonth, 0);
+};

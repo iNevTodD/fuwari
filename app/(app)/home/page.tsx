@@ -18,6 +18,7 @@ import {
   getPercent,
   getShiftsLeft,
   getPlannedShifts,
+  getLeftThisMonth,
 } from "@/utils/calculations";
 import { Distribution } from "@/types/Distribution";
 import { getDistributions } from "@/utils/api/distributions";
@@ -44,6 +45,7 @@ export default function Home() {
   const doneShifts = shifts?.length || 0;
   const shiftPlanned = settings ? getPlannedShifts(settings) : 0;
   const monthlyIncome = settings ? getMonthlyIncome(settings) : 0;
+  const monthKey = getMonthKey();
 
   useEffect(() => {
     const loadData = async () => {
@@ -153,6 +155,17 @@ export default function Home() {
                     {settings && (
                       <p className={css.countRemainingShifts}>
                         {getShiftsLeft(goal, settings)} shift(s) left
+                      </p>
+                    )}
+                    {goal.mode === "monthly" && (
+                      <p className={css.countRemainingShifts}>
+                        This month:{" "}
+                        {getLeftThisMonth(
+                          goal,
+                          distribution ?? [],
+                          monthKey,
+                        ).toLocaleString("cs-CZ")}{" "}
+                        {currency} left
                       </p>
                     )}
                   </div>

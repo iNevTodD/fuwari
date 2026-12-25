@@ -21,30 +21,52 @@
     font-weight: 800;
 }
 
-.time {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.filter {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 4px;
     margin-bottom: 20px;
-}
-
-.time button {
-    width: calc((100% - 16px)/ 3);
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: var(--text-muted);
-    font-size: 14px;
-    font-weight: 700;
-    padding: 0 12px;
-    white-space: nowrap;
 }
 
-.time button:hover,
-.time button:focus {
-    background: rgba(210, 157, 132, 0.20);
-    border: 1px solid var(--accent);
+.filterButton {
+    min-width: 0;
+    padding: 10px 4px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
 
+.filterButton:hover {
+    color: var(--text-primary);
+}
+
+.filterActive {
+    color: var(--on-accent);
+    background: var(--accent);
+}
+
+.filterActive:hover {
+    color: var(--on-accent);
+}
+
+.filterButton:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 2px;
 }
 
 .goals {
@@ -143,8 +165,8 @@
     font-size: 16px;
 }
 
-.completedGoalNameWrapper{
+.completedGoalNameWrapper {
     display: flex;
     align-items: center;
-    gap: 10px;    
+    gap: 10px;
 }

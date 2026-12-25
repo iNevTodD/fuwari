@@ -3,41 +3,60 @@ import css from "./page.module.css";
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import Button from "@/components/Button/Button";
-import { getMonthKey } from "@/utils/format";
+import { getMonthKey, getMonthsCount } from "@/utils/format";
 import { getGoals } from "@/utils/api/goals";
 import { Goal } from "@/types/Goal";
 import Card from "@/components/Card/Card";
-import { getPercent } from "@/utils/calculations";
+import {
+  getPercent,
+  getShiftsLeft,
+  getLeftThisMonth,
+} from "@/utils/calculations";
 import ProgressBar from "@/components/ProgressBar/ProgressBar";
 import { getCurrencyLabel } from "@/utils/currency";
 import { getSettings } from "@/utils/api/settings";
 import { Settings } from "@/types/Settings";
-import { getShiftsLeft } from "@/utils/calculations";
 import { Check } from "lucide-react";
+import { getDistributions } from "@/utils/api/distributions";
+import { Distribution } from "@/types/Distribution";
 
 export default function Goals() {
   const date = new Date();
+  const currentMonth = date.toLocaleString("en-US", { month: "long" });
 
   const [goals, setGoals] = useState<Goal[] | null>(null);
   const [settings, setSettings] = useState<Settings | null>(null);
+  const [distributions, setDistributions] = useState<Distribution[]>([]);
+  const [periodFilter, setPeriodFilter] = useState(0);
+
   const completedGoals = goals?.filter((goal) => goal.saved >= goal.target);
-  const activeGoals = goals?.filter((goal) => goal.saved < goal.target);
+  const activeGoals = goals?.filter(
+    (goal) =>
+      goal.saved < goal.target &&
+      (periodFilter === 0 ||
+        getMonthsCount(goal.start_month, goal.end_month) === periodFilter),
+  );
+  const monthKey = getMonthKey();
 
   const currency = getCurrencyLabel(settings?.currency ?? "USD");
-  const monthKey = getMonthKey().split("-")[1];
-  const currentMonth = new Date(
-    date.getFullYear(),
-    Number(monthKey) - 1,
-  ).toLocaleString("en-US", { month: "long" });
-  const time = [currentMonth, "3 months", "Year"];
+  const filterOptions = [
+    { value: 0, label: "All" },
+    { value: 1, label: currentMonth },
+    { value: 3, label: "3 months" },
+    { value: 12, label: "Year" },
+  ];
 
   useEffect(() => {
     const loadData = async () => {
       try {
-        const goalsInfo = await getGoals(getMonthKey());
-        const userSettings = await getSettings();
+        const [distribData, goalsInfo, userSettings] = await Promise.all([
+          getDistributions(),
+          getGoals(getMonthKey()),
+          getSettings(),
+        ]);
         setGoals(goalsInfo);
         setSettings(userSettings);
+        setDistributions(distribData);
       } catch (error) {
         console.error(error);
         toast.error("Could not load your data");
@@ -54,11 +73,18 @@ export default function Goals() {
           Add Goal
         </Button>
       </div>
-      <div className={css.time}>
-        {time.map((period) => (
-          <Button key={period} variant="secondary">
-            {period}
-          </Button>
+      <div className={css.filter}>
+        {filterOptions.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            className={`${css.filterButton} ${
+              periodFilter === option.value ? css.filterActive : ""
+            }`}
+            onClick={() => setPeriodFilter(option.value)}
+          >
+            {option.label}
+          </button>
         ))}
       </div>
       <div className={css.goals}>
@@ -75,15 +101,32 @@ export default function Goals() {
                     {Math.round(getPercent(goal.saved, goal.target))}%
                   </span>
                 </div>
-                <ProgressBar current={goal.saved} total={goal.target} type={goal.type}/>
+                <ProgressBar
+                  current={goal.saved}
+                  total={goal.target}
+                  type={goal.type}
+                />
                 <div className={css.goalData}>
                   <p>
                     {goal.type} · {goal.saved.toLocaleString("cs-CZ")}/
                     {goal.target.toLocaleString("cs-CZ")} {currency}
                   </p>
-                  <p>
-                    {settings ? getShiftsLeft(goal, settings) : 0} shift(s) left
-                  </p>
+                  {settings && (
+                    <p className={css.countRemainingShifts}>
+                      {getShiftsLeft(goal, settings) ?? "—"} shift(s) left
+                    </p>
+                  )}
+                  {goal.mode === "monthly" && (
+                    <p className={css.countRemainingShifts}>
+                      This month:{" "}
+                      {getLeftThisMonth(
+                        goal,
+                        distributions,
+                        monthKey,
+                      ).toLocaleString("cs-CZ")}{" "}
+                      {currency} left
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
@@ -100,7 +143,9 @@ export default function Goals() {
                 <Check color="green" size={20} strokeWidth={3} />
                 <p className={css.completedGoalName}>{goal.name}</p>
               </div>
-              <p className={css.completedGoalAmount}>{goal.saved.toLocaleString("cs-CZ")} {currency}</p>
+              <p className={css.completedGoalAmount}>
+                {goal.saved.toLocaleString("cs-CZ")} {currency}
+              </p>
             </div>
           </Card>
         ))}
